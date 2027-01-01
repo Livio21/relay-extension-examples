@@ -11,6 +11,8 @@
 
 Press **Use this template**, then **Create a new repository**, and make it public so Relay can read it. Download your copy to your computer.
 
+If you forked it instead, open the **Actions** tab and turn workflows on, because GitHub switches them off in forks.
+
 ## 2. Build the example
 
 GitHub builds every source each time you push. Open the **Actions** tab to see the result and download the APKs.

@@ -56,6 +56,7 @@ configure(subprojects.filter { it.file("extension.json").isFile }) {
     tasks.withType<Test>().configureEach {
         systemProperty("relay.entryClass", entryClass)
         systemProperty("relay.api", details.getValue("api"))
+        testLogging.events("passed", "failed")
     }
 
     dependencies {
