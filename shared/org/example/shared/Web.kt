@@ -17,7 +17,7 @@ fun fetchText(url: String, headers: Map<String, String>): String {
     val connection = URI(url).toURL().openConnection() as HttpURLConnection
     connection.connectTimeout = TIMEOUT_MS
     connection.readTimeout = TIMEOUT_MS
-    headers.forEach(connection::setRequestProperty)
+    for ((name, value) in headers) connection.setRequestProperty(name, value)
     return try {
         // Relay shows this message, and slows down by itself when it says HTTP 429.
         check(connection.responseCode in 200..299) { "${connection.url.host} returned HTTP ${connection.responseCode}" }

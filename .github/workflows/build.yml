@@ -1,6 +1,6 @@
 name: Build
 
-# Builds and checks every source on each push, then rehearses a release with keys that are
+# Builds and checks every source on each push, and rehearses a release with keys that are
 # made for this run and thrown away. It never uses your own keys.
 on:
   push:
@@ -30,10 +30,19 @@ jobs:
           name: extensions-to-try
           path: sources/*/build/outputs/apk/debug/*.apk
 
+  rehearse-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+
       - name: Rehearse a release with throwaway keys
         run: |
           cp -r sources/template sources/rehearsal
-          rm -rf sources/rehearsal/build
           sed -i 's/\("id": ".*\)template"/\1rehearsal"/' sources/rehearsal/extension.json
           python3 relay.py setup rehearsal/rehearsal
           ./gradlew assembleRelease -PversionCode=5 -PversionName=1.0.5
