@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Used by every source. The values in ${…} come from its extension.json. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-feature
+        android:name="dev.relay.music.source.extension"
+        android:required="false" />
+
+    <application android:label="${name}">
+        <meta-data android:name="relay.source.api" android:value="${api}" />
+        <meta-data android:name="relay.source.id" android:value="${id}" />
+        <meta-data android:name="relay.source.class" android:value="${entryClass}" />
+    </application>
+</manifest>

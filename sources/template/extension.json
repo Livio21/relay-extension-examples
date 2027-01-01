@@ -1,0 +1,6 @@
+{
+  "id": "org.example.template",
+  "name": "My source",
+  "entryClass": "org.example.template.MySourceFactory",
+  "api": 2
+}

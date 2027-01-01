@@ -1,0 +1,6 @@
+{
+  "id": "org.example.audius",
+  "name": "Audius",
+  "entryClass": "org.example.audius.AudiusSourceFactory",
+  "api": 2
+}
